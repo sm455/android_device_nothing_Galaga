@@ -1598,6 +1598,13 @@ vendor/etc/ics_sfdc.cfg
 vendor/lib64/libaacvibrator.so
 vendor/lib64/libics_haptic.so
 
+# Thermal - SLTNTC
+system_ext/bin/sltntc
+system_ext/etc/init/sltntc.rc
+system_ext/etc/sltntc/sltntc.conf
+system_ext/etc/sltntc/sltntc_MT6878.conf
+vendor/etc/sltntc/sltntc.conf
+
 # Vibrator
 vendor/firmware/haptic_config.bin
 
