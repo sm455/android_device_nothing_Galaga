@@ -15,6 +15,9 @@ genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0       
 genfscon proc /sys/vm/lowmem_reserve_ratio    u:object_r:proc_watermark_boost_factor:s0
 genfscon proc /sys/vm/min_free_kbytes         u:object_r:proc_watermark_boost_factor:s0
 
+# Thermal
+genfscon sysfs /devices/virtual/virtual_temp/shell/data    u:object_r:vendor_sysfs_virtual_temp:s0
+
 # Touchpanel
 genfscon proc /touchpanel    u:object_r:proc_touchpanel:s0
 

@@ -28,6 +28,9 @@ persist.sys.fuse.passthrough.enable=true
 # RKPD
 remote_provisioning.hostname=remoteprovisioning.googleapis.com
 
+# Thermal
+persist.sys.sltntc.enable=1
+
 # Zram
 mm.zram.maintenance.first_delay_seconds=86400
 mm.zram.maintenance.periodic_delay_seconds=86400
