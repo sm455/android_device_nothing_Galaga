@@ -61,15 +61,19 @@
             <nits>2700.0</nits>
         </point>
     </screenBrightnessMap>
+
+    <screenBrightnessDefault>0.4</screenBrightnessDefault>
+
     <highBrightnessMode enabled="true">
-        <transitionPoint>0.6</transitionPoint>
-        <minimumLux>7500.0</minimumLux>
+        <transitionPoint>0.840537</transitionPoint>
+        <minimumLux>8000</minimumLux>
         <timing>
             <!-- allow for 5 minutes out of every 30 minutes -->
             <timeWindowSecs>1800</timeWindowSecs>
             <timeMaxSecs>300</timeMaxSecs>
             <timeMinSecs>60</timeMinSecs>
         </timing>
+        <allowInLowPowerMode>false</allowInLowPowerMode>
         <minimumHdrPercentOfScreen>0.2</minimumHdrPercentOfScreen>
         <!--sdrHdrRatioMap, backed by spline, must have at least two entries -->
         <sdrHdrRatioMap>
@@ -115,4 +119,93 @@
             </point>
         </sdrHdrRatioMap>
     </highBrightnessMode>
+
+    <autoBrightness enabled="true">
+        <brighteningLightDebounceMillis>1000</brighteningLightDebounceMillis>
+        <darkeningLightDebounceMillis>4000</darkeningLightDebounceMillis>
+        <luxToBrightnessMapping>
+            <map>
+                <point>
+                    <first>0</first>
+                    <second>0.08669075</second>
+                </point>
+                <point>
+                    <first>1</first>
+                    <second>0.08669075</second>
+                </point>
+                <point>
+                    <first>4</first>
+                    <second>0.124834806</second>
+                </point>
+                <point>
+                    <first>10</first>
+                    <second>0.19109473</second>
+                </point>
+                <point>
+                    <first>25</first>
+                    <second>0.2791698</second>
+                </point>
+                <point>
+                    <first>60</first>
+                    <second>0.30809295</second>
+                </point>
+                <point>
+                    <first>150</first>
+                    <second>0.32048857</second>
+                </point>
+                <point>
+                    <first>390</first>
+                    <second>0.35549232</second>
+                </point>
+                <point>
+                    <first>620</first>
+                    <second>0.38287696</second>
+                </point>
+                <point>
+                    <first>750</first>
+                    <second>0.39982933</second>
+                </point>
+                <point>
+                    <first>1000</first>
+                    <second>0.44286233</second>
+                </point>
+                <point>
+                    <first>1300</first>
+                    <second>0.48143613</second>
+                </point>
+                <point>
+                    <first>1700</first>
+                    <second>0.51468617</second>
+                </point>
+                <point>
+                    <first>2800</first>
+                    <second>0.5747786</second>
+                </point>
+                <point>
+                    <first>3500</first>
+                    <second>0.59408027</second>
+                </point>
+                <point>
+                    <first>4500</first>
+                    <second>0.703541</second>
+                </point>
+                <point>
+                    <first>7000</first>
+                    <second>0.703541</second>
+                </point>
+                <point>
+                    <first>8000</first>
+                    <second>0.840537</second>
+                </point>
+                <point>
+                    <first>20000</first>
+                    <second>0.8860293</second>
+                </point>
+                <point>
+                    <first>40000</first>
+                    <second>0.9997642</second>
+                </point>
+            </map>
+        </luxToBrightnessMapping>
+    </autoBrightness>
 </displayConfiguration>
