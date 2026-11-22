@@ -96,11 +96,12 @@ class OneShotSensor : public Sensor {
 class SysfsPollingOneShotSensor : public OneShotSensor {
   public:
     SysfsPollingOneShotSensor(int32_t sensorHandle, ISensorsEventCallback* callback,
-                              const std::string& pollPath, 
+                              const std::string& pollPath,
                               std::optional<std::string> enablePath,
                               std::optional<std::string> coordinatePath,
                               const std::string& name, const std::string& typeAsString,
                               SensorType type);
+
     virtual bool opened();
     virtual ~SysfsPollingOneShotSensor() override;
 
@@ -128,40 +129,35 @@ class SysfsPollingOneShotSensor : public OneShotSensor {
     bool handleEnable;
 };
 
+const std::string kTsPath =
+        "/sys/devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0/";
+const std::string kTsSingleTapPressedPath = kTsPath + "fts_gesture_single_tap_pressed";
+const std::string kTsSingleTapEnabledPath = kTsPath + "fts_gesture_single_tap_enabled";
+const std::string kTsSingleTapCoordsPath = "/proc/touchpanel/gesture_code";
+
 constexpr int32_t SENSOR_TYPE_BASE = static_cast<int32_t>(SensorType::DEVICE_PRIVATE_BASE) + 100;
 
 class SingleTapSensor : public SysfsPollingOneShotSensor {
   public:
     SingleTapSensor(int32_t sensorHandle, ISensorsEventCallback* callback)
         : SysfsPollingOneShotSensor(
-              sensorHandle, callback, PANEL_SINGLE_TAP_PATH, 
-#ifdef PANEL_SINGLE_TAP_ENABLED_PATH
-              PANEL_SINGLE_TAP_ENABLED_PATH,
-#else 
-              std::nullopt,
-#endif
-
-#ifdef PANEL_SINGLE_TAP_COORDS_PATH
-              PANEL_SINGLE_TAP_COORDS_PATH,
-#else 
-              std::nullopt,
-#endif
-              "Single Tap Sensor", "org.lineageos.sensor.single_tap",
-              static_cast<SensorType>(SENSOR_TYPE_BASE + 1)) {}
+                  sensorHandle, callback, kTsSingleTapPressedPath,
+                  kTsSingleTapEnabledPath, kTsSingleTapCoordsPath,
+                  "Single Tap Sensor", "org.lineageos.sensor.single_tap",
+                  static_cast<SensorType>(SENSOR_TYPE_BASE + 1)) {}
 };
+
+const std::string kTsUdfpsPressedPath = kTsPath + "fts_fod_pressed";
+const std::string kTsUdfpsEnabledPath = kTsPath + "fts_fod_enabled";
 
 class UdfpsSensor : public SysfsPollingOneShotSensor {
   public:
     UdfpsSensor(int32_t sensorHandle, ISensorsEventCallback* callback)
         : SysfsPollingOneShotSensor(
-              sensorHandle, callback, PANEL_UDFPS_PATH, 
-#ifdef PANEL_UDFPS_ENABLED_PATH
-              PANEL_UDFPS_ENABLED_PATH,
-#else
-              std::nullopt,
-#endif     
-              std::nullopt, "UDFPS Sensor", "org.lineageos.sensor.udfps",
-              static_cast<SensorType>(SENSOR_TYPE_BASE + 3)) {}
+                  sensorHandle, callback, kTsUdfpsPressedPath,
+                  kTsUdfpsEnabledPath, std::nullopt,
+                  "UDFPS Sensor", "org.lineageos.sensor.udfps",
+                  static_cast<SensorType>(SENSOR_TYPE_BASE + 3)) {}
 };
 
 }  // namespace implementation
