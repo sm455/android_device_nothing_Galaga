@@ -7,5 +7,8 @@ vendor.goodix.hardware.biometrics.fingerprint.IGoodixFingerprintDaemon/default  
 # nfc
 vendor.tms.tmsnfc_aidl.ITmsNfc/default      u:object_r:tmsnfc_aidl_service:s0
 
+# NTCharge
+vendor.noth.hardware.charge.ICharge/default    u:object_r:vendor_hal_noth_charge_service:s0
+
 # Sensors
 vendor.noth.hardware.sensor.sensor_extension.ISensorExtension/default    u:object_r:hal_sensors_service:s0

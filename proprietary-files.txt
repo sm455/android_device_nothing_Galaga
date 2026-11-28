@@ -1330,6 +1330,12 @@ system_ext/priv-app/NTCamera/NTCamera.apk;OVERRIDES=Camera2,Aperture
 system_ext/priv-app/NTGallery/NTGallery.apk;OVERRIDES=Glimpse,Gallery,Gallery3D,GalleryNew3D
 system_ext/priv-app/NothingExperience/NothingExperience.apk
 
+# NTCharge
+vendor/bin/hw/vendor.noth.hardware.charge-service
+vendor/etc/init/vendor.noth.hardware.charge-service.rc
+vendor/etc/vintf/manifest/vendor.noth.hardware.charge-service.xml
+vendor/lib64/vendor.noth.hardware.charge-V1-ndk.so
+
 # NTF
 vendor/bin/ntf-service
 vendor/etc/init/init.ntf.rc
