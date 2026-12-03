@@ -15,6 +15,7 @@ vendor.audio.usb.iems.period_us=5000
 # Bluetooth
 ro.bluetooth.a2dp_offload.supported=true
 ro.bluetooth.leaudio_offload.supported=false
+ro.hardware.audio.bluetooth=mediatek
 ro.vendor.bt.connac3=no
 ro.vendor.bt.platform=6878
 
