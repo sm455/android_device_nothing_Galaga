@@ -1,8 +1,6 @@
 # All proprietary files from this list are from Galaga_B4.1-260928-1137
 
 # AAC
-system/etc/sysconfig/preinstalled-packages-audioeffect.xml
-system/priv-app/NothingAudioEffectService/NothingAudioEffectService.apk
 vendor/etc/aac/ID05-2_6kHz.txt
 vendor/etc/aac/ID06-2_6kHz.txt
 vendor/etc/aac/ID07-2_6kHz.txt

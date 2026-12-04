@@ -59,6 +59,7 @@ PRODUCT_PACKAGES += \
     audio.usb.default
 
 PRODUCT_PACKAGES += \
+    AACAudioEffectService \
     MtkInCallService
 
 PRODUCT_COPY_FILES += \
