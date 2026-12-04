@@ -1045,7 +1045,6 @@ vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/mt6878/ISP_info.db:v
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db;MAKE_COPY_RULE_ONLY
 
 # Display
-vendor/etc/init/init.touch.rc
 vendor/firmware/FT3683G_Conf_MultipleTest_BOE.ini
 vendor/firmware/FT3683G_Conf_MultipleTest_VXN.ini
 vendor/firmware/ft3683g_boe.bin

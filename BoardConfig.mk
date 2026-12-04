@@ -86,6 +86,21 @@ BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.l
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.vendor))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.ramdisk))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.ramdisk_recovery))
+
+BOARD_VENDOR_KERNEL_MODULES_LOAD += \
+    tui-common.ko \
+    ft3683g.ko \
+    eph861.ko
+
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD += \
+    touchpanel_event_notify.ko \
+    sc8541_charger.ko \
+    upm6720_charger.ko \
+    nu2115_charger.ko \
+    sgm41606S_charger.ko \
+    bootinfo.ko \
+    ft3683g.ko
+
 ALL_VENDOR_RAMDISK_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
 
 BOARD_SYSTEM_KERNEL_MODULE_DIR := $(KERNEL_PATH)/system
@@ -96,11 +111,8 @@ BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
 
 BOARD_VENDOR_KERNEL_MODULES += \
-    $(KERNEL_PATH)/vendor/eph861.ko \
-    $(KERNEL_PATH)/vendor/ft3683g.ko \
     $(KERNEL_PATH)/vendor/gps_pwr.ko \
-    $(KERNEL_PATH)/vendor/gps_scp.ko \
-    $(KERNEL_PATH)/vendor/tui-common.ko
+    $(KERNEL_PATH)/vendor/gps_scp.ko
 
 # nfc
 ODM_MANIFEST_SKUS += IND JPN EEA ROW TUR
