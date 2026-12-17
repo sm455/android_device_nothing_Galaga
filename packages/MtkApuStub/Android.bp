@@ -17,6 +17,6 @@ android_app {
 
 prebuilt_etc {
     name: "mediatek-apu-gid.xml",
-    sub_dir: "permissions",
+    relative_install_path: "permissions",
     src: "mediatek-apu-gid.xml",
 }
