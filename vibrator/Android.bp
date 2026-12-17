@@ -16,18 +16,18 @@ cc_binary {
         "android.hardware.vibrator.service.nothing-rt_ics.xml",
     ],
     srcs: [
-        "service.cpp",
         "Vibrator.cpp",
+        "service.cpp",
     ],
     shared_libs: [
-        "libcutils",
-        "libutils",
-        "liblog",
+        "android.hardware.vibrator-V2-ndk",
+        "libaacvibrator",
         "libbase",
         "libbinder_ndk",
-        "libaacvibrator",
+        "libcutils",
         "libics_haptic",
-        "android.hardware.vibrator-V2-ndk",
+        "liblog",
+        "libutils",
     ],
 }
 
